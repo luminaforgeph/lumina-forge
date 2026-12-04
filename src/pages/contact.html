@@ -1,0 +1,40 @@
+<main id="main" class="page-main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <p class="eyebrow">Contact / request a quote</p>
+    <h1 id="page-title">Let’s talk about <em>what you’re building.</em></h1>
+    <p class="lede">Share the business context, the website you need and what matters most. Scope, pricing and project timing are discussed after the brief is understood.</p>
+  </section>
+
+  <section class="page-section page-section--border" aria-label="Quote form and contact options">
+    <div class="contact-layout">
+      <div class="form-card" id="quote">
+        <p class="eyebrow">Project enquiry</p>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.5rem)">Tell us the essentials.</h2>
+        <p class="section-intro">Required fields are marked. If you do not know a budget yet, you can say so or leave that field blank.</p>
+        <div class="form-notice" id="form-not-live"><strong>Form not connected:</strong> this build does not send or store enquiry details. After validation, it will tell you when nothing has been delivered. Please do not enter highly sensitive information.</div>
+        <form id="quote-form" aria-describedby="form-not-live">
+          <div class="form-grid">
+            <div class="form-field"><label for="visitor-name">Name <span aria-hidden="true">*</span></label><input id="visitor-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+            <div class="form-field"><label for="visitor-email">Email <span aria-hidden="true">*</span></label><input id="visitor-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="form-field"><label for="visitor-phone">Phone / WhatsApp number</label><input id="visitor-phone" name="phone_whatsapp" type="tel" autocomplete="tel" maxlength="40" inputmode="tel" aria-describedby="phone-hint"><p class="field-hint" id="phone-hint">Include a country code if you are comfortable sharing one.</p></div>
+            <div class="form-field"><label for="business-name">Business name</label><input id="business-name" name="business_name" type="text" autocomplete="organization" maxlength="160"></div>
+            <div class="form-field form-field--full"><label for="website-type">Website type needed <span aria-hidden="true">*</span></label><select id="website-type" name="website_type" required><option value="" selected disabled>Choose the closest fit</option><option>Business website</option><option>Landing page</option><option>E-commerce website</option><option>Portfolio website</option><option>Booking website</option><option>SaaS website</option><option>School website</option><option>Clinic website</option><option>AI dashboard or custom digital experience</option><option>Other / not sure yet</option></select></div>
+            <div class="form-field form-field--full"><label for="budget-range">Budget range</label><input id="budget-range" name="budget_range" type="text" maxlength="120" placeholder="e.g. your intended amount and currency, or ‘not sure yet’" aria-describedby="budget-hint"><p class="field-hint" id="budget-hint">This is a planning prompt, not a published price list. Currency and any indicative bands are subject to owner approval.</p></div>
+            <div class="form-field form-field--full"><label for="project-description">Project description <span aria-hidden="true">*</span></label><textarea id="project-description" name="project_description" minlength="20" maxlength="3000" required placeholder="What should the website help you do? Who is it for, and what functionality is essential?"></textarea><p class="field-hint">At least 20 characters. Avoid passwords or other sensitive information.</p></div>
+          </div>
+          <div class="form-trap" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <label class="consent-check" for="contact-consent"><input id="contact-consent" name="contact_consent" type="checkbox" value="yes" required><span>I agree that Lumina Forge may use these details to respond about my enquiry once the form is connected. <a href="/privacy/">Read the privacy notice</a>. I understand that, in this build, no details are sent or stored.</span></label>
+          <button class="button button--primary form-submit" type="button" data-form-validate>Validate enquiry details <span aria-hidden="true">↗</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+      </div>
+
+      <aside class="contact-aside" aria-label="Other contact paths">
+        <article class="contact-path" id="booking"><p class="eyebrow">Consultation</p><h2>Book a Free Consultation</h2><p>A booking calendar is not connected yet. The studio must choose a method and authorize the calendar before a time can be reserved.</p><span class="contact-path__status">Booking setup pending</span><br><button class="button button--quiet button--small" type="button" disabled>Open booking calendar</button></article>
+        <article class="contact-path" id="whatsapp"><p class="eyebrow">WhatsApp</p><h2>A direct conversation</h2><p>The public WhatsApp number has not been supplied. No chat link will be activated until the owner confirms the correct destination.</p><span class="contact-path__status">Number pending</span><br><button class="button button--quiet button--small" type="button" disabled>Open WhatsApp</button></article>
+        <article class="contact-path"><p class="eyebrow">Email</p><h2>Public inbox</h2><p>A business email address has not been provided, so no mail link is shown.</p><span class="contact-path__status">Address pending</span></article>
+        <p class="contact-policy">No response-time promise is published until the owner confirms an inbox and contact process. No form submission is presented as delivered.</p>
+      </aside>
+    </div>
+  </section>
+</main>
