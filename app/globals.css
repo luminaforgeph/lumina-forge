@@ -150,3 +150,46 @@
 .project-art-image{background-size:100% 100%,300% auto!important}
 .project-orbit-ai .project-art-image{background-position:center,0 61.35%!important}
 .project-solstice-house .project-art-image{background-position:center,50% 61.35%!important}
+
+
+/* FINAL GALLERY IMAGE RULES — one independent image per concept tile */
+.project-art{position:relative;overflow:hidden;isolation:isolate}
+.project-art-image{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:0!important;background-repeat:no-repeat!important;background-size:cover!important;
+  background-position:center center!important;transform:scale(1.001);transition:transform .8s cubic-bezier(.2,.7,.2,1)!important;
+}
+.project-northstar-corporate .project-art-image{
+  background-image:url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=88")!important;
+  background-position:center 52%!important;
+}
+.project-form-and-field .project-art-image{
+  background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88")!important;
+  background-position:center 55%!important;
+}
+.project-arc-estates .project-art-image{
+  background-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88")!important;
+  background-position:center 55%!important;
+}
+.project-orbit-ai .project-art-image{
+  background-image:url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=88")!important;
+  background-position:center center!important;
+}
+.project-solstice-house .project-art-image{
+  background-image:url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=88")!important;
+  background-position:center 54%!important;
+}
+.project-art:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,7,11,.56),rgba(5,7,11,.08) 76%),linear-gradient(0deg,rgba(5,7,11,.62),transparent 52%);
+}
+.project-screen-copy,.project-art-index,.project-browser-bar{z-index:2!important}
+.project-card:hover .project-art-image{transform:scale(1.035)!important}
+@media(max-width:720px){
+ .project-art-image{background-size:cover!important;background-position:center center!important}
+ .project-northstar-corporate .project-art-image{background-position:center 52%!important}
+ .project-form-and-field .project-art-image{background-position:center 55%!important}
+ .project-arc-estates .project-art-image{background-position:center 55%!important}
+ .project-orbit-ai .project-art-image{background-position:center center!important}
+ .project-solstice-house .project-art-image{background-position:center 54%!important}
+}
