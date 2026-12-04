@@ -33,7 +33,7 @@ function DottedOrbit({
     <group ref={orbit} rotation={tilt}>
       {positions.map((position, index) => (
         <mesh key={index} position={position}>
-          <sphereGeometry args={[index % 10 === 0 ? 0.035 : 0.025, 12, 12]} />
+          <sphereGeometry args={[index % 10 === 0 ? 0.029 : 0.020, 12, 12]} />
           <meshStandardMaterial
             color={index % 10 === 0 ? "#eadcff" : "#b98cff"}
             emissive="#9b5cff"
@@ -50,7 +50,7 @@ function DottedOrbit({
 function PurpleSphere() {
   return (
     <mesh>
-      <sphereGeometry args={[1.42, 96, 96]} />
+      <sphereGeometry args={[1.16, 96, 96]} />
       <meshPhysicalMaterial
         color="#8747dc"
         emissive="#35105f"
@@ -67,9 +67,9 @@ function PurpleSphere() {
 function OrbitalSystem() {
   return (
     <>
-      <DottedOrbit radius={1.78} tilt={[0.88, 0.18, 0.12]} speed={0.34} />
-      <DottedOrbit radius={1.94} tilt={[-0.48, 0.82, -0.22]} speed={-0.27} />
-      <DottedOrbit radius={2.08} tilt={[1.22, -0.42, 0.38]} speed={0.22} />
+      <DottedOrbit radius={1.47} tilt={[0.88, 0.18, 0.12]} speed={0.34} />
+      <DottedOrbit radius={1.60} tilt={[-0.48, 0.82, -0.22]} speed={-0.27} />
+      <DottedOrbit radius={1.72} tilt={[1.22, -0.42, 0.38]} speed={0.22} />
       <PurpleSphere />
     </>
   );
@@ -89,7 +89,7 @@ export function FlameScene() {
   return (
     <div className="flame-canvas" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0, 5.2], fov: 42 }}
+        camera={{ position: [0, 0, 5.8], fov: 46 }}
         dpr={quality}
         gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
       >
