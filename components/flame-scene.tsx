@@ -10,19 +10,17 @@ function DottedOrbit({
   radius,
   tilt,
   speed,
-  phase = 0,
 }: {
   radius: number;
   tilt: [number, number, number];
   speed: number;
-  phase?: number;
 }) {
   const orbit = useRef<THREE.Group>(null);
   const positions = useMemo(
     () =>
       Array.from({ length: DOT_COUNT }, (_, index) => {
         const angle = (index / DOT_COUNT) * Math.PI * 2;
-        return [Math.cos(angle) * radius, Math.sin(angle) * radius, 0] as const;
+        return [Math.cos(angle) * radius, Math.sin(angle) * radius, 0] as [number, number, number];
       }),
     [radius],
   );
