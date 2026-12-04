@@ -1,4 +1,77 @@
 "use client";
-import {Canvas,useFrame} from "@react-three/fiber";import {Float,MeshDistortMaterial,Sparkles} from "@react-three/drei";import {useEffect,useMemo,useRef,useState} from "react";import * as THREE from "three";
-function Ribbons(){const group=useRef<THREE.Group>(null);const geometries=useMemo(()=>{const paths=[[[0,-1.7,0],[-1.15,-.65,.2],[-.75,.25,.1],[-.1,1.85,0],[.7,1.05,-.2],[.35,.15,.15],[.95,-.8,0]],[[-.45,-1.55,.25],[.55,-.75,-.25],[1.05,.05,.1],[.3,1.8,.15],[-.7,.95,-.15],[-.95,.1,.1],[-.3,-.8,.2]],[[.65,-1.5,-.25],[-.1,-.55,.3],[-1.1,.4,-.15],[-.2,1.7,.1],[.95,.75,-.2],[.55,-.05,.2],[-.4,-.95,0]],[[.05,-1.45,.35],[.9,-.5,.1],[.4,.55,-.2],[-.45,1.75,.2],[-1,.65,0],[-.45,-.15,.2],[.55,-.9,-.1]]];return paths.map(path=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),140,.095,12,false));},[]);useFrame((state,delta)=>{if(!group.current)return;group.current.rotation.y+=delta*.12;group.current.rotation.z=Math.sin(state.clock.elapsedTime*.22)*.08;group.current.rotation.x=state.pointer.y*.12;group.current.rotation.y+=state.pointer.x*delta*.025;});const colors=["#62f4d1","#55c8ff","#a77cff","#f27acb"];return <group ref={group}>{geometries.map((geometry,i)=><mesh key={i} geometry={geometry}><MeshDistortMaterial color={colors[i]} emissive={colors[i]} emissiveIntensity={.4} roughness={.16} metalness={.72} distort={.2} speed={1.2+i*.2}/></mesh>)}<Float speed={1.2} rotationIntensity={.12} floatIntensity={.22}><mesh position={[0,0,.15]} scale={.52}><icosahedronGeometry args={[1,2]}/><meshPhysicalMaterial color="#f6a9e7" emissive="#8c5bff" emissiveIntensity={.6} metalness={.8} roughness={.2} transmission={.18} thickness={1.2}/></mesh></Float></group>;}
-export function FlameScene(){const[quality,setQuality]=useState(1);useEffect(()=>{const weak=matchMedia("(max-width: 720px)").matches||navigator.hardwareConcurrency<=4||((navigator as Navigator&{deviceMemory?:number}).deviceMemory??8)<=4;setQuality(weak?1:1.4);},[]);return <div className="flame-canvas" aria-hidden="true"><Canvas camera={{position:[0,0,6.2],fov:42}} dpr={quality} gl={{alpha:true,antialias:false,powerPreference:"high-performance"}}><ambientLight intensity={1.1}/><pointLight position={[3,3,4]} color="#62f4d1" intensity={16}/><pointLight position={[-3,-2,2]} color="#a36cff" intensity={12}/><pointLight position={[0,1,-3]} color="#ff75c8" intensity={8}/><Ribbons/><Sparkles count={quality>1?90:28} scale={5.5} size={quality>1?2.1:1.5} speed={.16} opacity={.6} color="#b7a5ff"/></Canvas></div>;}
+
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
+
+function RotatingOrb() {
+  const mesh = useRef<THREE.Mesh>(null);
+
+  const geometry = useMemo(() => {
+    const sphere = new THREE.SphereGeometry(1.42, 96, 72);
+    const positions = sphere.getAttribute("position");
+    const colors: number[] = [];
+    const color = new THREE.Color();
+
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i);
+      const y = positions.getY(i);
+      const z = positions.getZ(i);
+      const longitude = Math.atan2(z, x) / (Math.PI * 2) + 0.5;
+      const hue = (longitude + (y + 1) * 0.11 + 0.78) % 1;
+      color.setHSL(hue, 0.78, 0.57);
+      colors.push(color.r, color.g, color.b);
+    }
+
+    sphere.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    return sphere;
+  }, []);
+
+  useFrame((_, delta) => {
+    if (!mesh.current) return;
+    mesh.current.rotation.y += delta * 0.34;
+    mesh.current.rotation.x += delta * 0.1;
+  });
+
+  return (
+    <mesh ref={mesh} geometry={geometry}>
+      <meshPhysicalMaterial
+        vertexColors
+        metalness={0.42}
+        roughness={0.19}
+        clearcoat={1}
+        clearcoatRoughness={0.12}
+        reflectivity={0.9}
+      />
+    </mesh>
+  );
+}
+
+export function FlameScene() {
+  const [quality, setQuality] = useState(1);
+
+  useEffect(() => {
+    const weak =
+      matchMedia("(max-width: 720px)").matches ||
+      navigator.hardwareConcurrency <= 4 ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+    setQuality(weak ? 1 : 1.4);
+  }, []);
+
+  return (
+    <div className="flame-canvas" aria-hidden="true">
+      <Canvas
+        camera={{ position: [0, 0, 5.2], fov: 42 }}
+        dpr={quality}
+        gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+      >
+        <ambientLight intensity={1.25} />
+        <directionalLight position={[3, 4, 5]} intensity={2.4} color="#ffffff" />
+        <pointLight position={[-3, -1, 2]} color="#62f4d1" intensity={18} />
+        <pointLight position={[3, 1, -2]} color="#a77cff" intensity={14} />
+        <pointLight position={[0, -3, 1]} color="#f27acb" intensity={8} />
+        <RotatingOrb />
+      </Canvas>
+    </div>
+  );
+}
