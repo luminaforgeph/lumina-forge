@@ -83,3 +83,47 @@
 }
 @media(max-width:390px){.project-art,.project-card:nth-child(1) .project-art{height:310px}.project-screen-copy strong,.project-card:nth-child(1) .project-screen-copy strong{font-size:29px}.project-art-image,.project-card:nth-child(1) .project-art-image{width:53%}}
 @media(prefers-reduced-motion:reduce){.project-art,.project-browser,.project-art-image,.project-open,.project-hover-label{transition:none!important}}
+
+
+/* Bespoke concept imagery + individual art direction */
+.project-art{height:440px;background:#111;overflow:hidden}
+.project-card:nth-child(1) .project-art{height:590px}
+.project-art:before{z-index:2;background:linear-gradient(90deg,rgba(5,7,11,.88) 0%,rgba(5,7,11,.52) 43%,rgba(5,7,11,.06) 100%)}
+.project-art-image{z-index:1;right:0;top:0;bottom:0;width:68%;clip-path:none;background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important;background-size:300% 200%!important;background-repeat:no-repeat!important;filter:saturate(.92);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.project-northstar-corporate .project-art-image{background-position:0 0!important;width:62%}
+.project-form-and-field .project-art-image{background-position:50% 0!important;width:100%;opacity:.78}
+.project-arc-estates .project-art-image{background-position:100% 0!important;width:100%;opacity:.82}
+.project-orbit-ai .project-art-image{background-position:0 100%!important;width:100%;opacity:.88}
+.project-solstice-house .project-art-image{background-position:50% 100%!important;width:100%;opacity:.78}
+.project-form-and-field .project-art:before{background:linear-gradient(90deg,rgba(18,13,10,.74),rgba(18,13,10,.25) 58%,rgba(18,13,10,.02))}
+.project-arc-estates .project-art:before{background:linear-gradient(0deg,rgba(7,13,13,.82),rgba(7,13,13,.12) 75%)}
+.project-orbit-ai .project-art:before{background:linear-gradient(110deg,rgba(4,9,20,.82),rgba(4,9,20,.16) 75%)}
+.project-solstice-house .project-art:before{background:linear-gradient(0deg,rgba(12,10,8,.62),rgba(12,10,8,.05) 65%)}
+.project-screen-copy{z-index:3}
+.project-northstar-corporate .project-screen-copy{top:22%;width:42%}
+.project-form-and-field .project-screen-copy{top:18%;left:8%;width:42%}
+.project-form-and-field .project-screen-copy strong{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.project-arc-estates .project-screen-copy{top:auto;bottom:13%;left:8%;width:60%}
+.project-arc-estates .project-screen-copy strong{font-size:clamp(34px,4.8vw,64px)}
+.project-orbit-ai .project-screen-copy{top:16%;left:8%;width:47%}
+.project-orbit-ai .project-screen-copy:after{content:"LIVE SIGNAL  /  98.4%  •  SYSTEMS ONLINE";display:block;margin-top:24px;padding:11px 13px;border:1px solid rgba(130,183,255,.35);background:rgba(4,12,30,.5);color:#b9d8ff;font:8px 'DM Mono',monospace;letter-spacing:.12em}
+.project-solstice-house .project-screen-copy{top:50%;left:50%;width:70%;max-width:560px;transform:translate(-50%,-50%);align-items:center;text-align:center}
+.project-solstice-house .project-screen-copy strong{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(38px,5.2vw,72px)}
+.project-solstice-house .screen-subcopy{max-width:330px}
+.project-solstice-house .screen-cta{margin-top:22px}
+.project-art-index{z-index:4}
+.project-card:hover .project-art-image{transform:scale(1.035);filter:saturate(1.08)}
+.project-card:hover .project-art{transform:none}
+.project-card:hover .project-browser{transform:none}
+@media(max-width:720px){
+ .project-art,.project-card:nth-child(1) .project-art{height:370px}
+ .project-art-image,.project-northstar-corporate .project-art-image,.project-form-and-field .project-art-image,.project-arc-estates .project-art-image,.project-orbit-ai .project-art-image,.project-solstice-house .project-art-image{width:100%;top:0;bottom:0}
+ .project-screen-copy,.project-card:nth-child(1) .project-screen-copy{top:20%;left:7%;width:66%}
+ .project-northstar-corporate .project-screen-copy{top:22%;width:58%}
+ .project-form-and-field .project-screen-copy{top:17%;width:65%}
+ .project-arc-estates .project-screen-copy{top:auto;bottom:12%;width:78%}
+ .project-orbit-ai .project-screen-copy{top:15%;width:70%}
+ .project-solstice-house .project-screen-copy{top:50%;left:50%;width:84%;transform:translate(-50%,-50%)}
+ .project-screen-copy strong,.project-card:nth-child(1) .project-screen-copy strong,.project-arc-estates .project-screen-copy strong,.project-solstice-house .project-screen-copy strong{font-size:clamp(31px,8.8vw,43px)}
+ .project-orbit-ai .project-screen-copy:after{font-size:6px;padding:8px;margin-top:15px}
+}
