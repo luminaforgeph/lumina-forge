@@ -1,5 +1,1 @@
-{
-  "buildCommand": "python3 scripts/build.py",
-  "outputDirectory": "public",
-  "trailingSlash": true
-}
+{"framework":"nextjs","buildCommand":"npm run build","installCommand":"npm install"}

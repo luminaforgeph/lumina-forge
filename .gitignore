@@ -1,14 +1,10 @@
-# Python build/check caches
-__pycache__/
-*.py[cod]
-
-# Local-only secrets and environment values
+node_modules
+.next
+out
+build
+.vercel
 .env
 .env.*
 !.env.example
-
-# Local Vercel state
-.vercel/
-
-# OS metadata
+*.log
 .DS_Store
