@@ -127,3 +127,21 @@
  .project-screen-copy strong,.project-card:nth-child(1) .project-screen-copy strong,.project-arc-estates .project-screen-copy strong,.project-solstice-house .project-screen-copy strong{font-size:clamp(31px,8.8vw,43px)}
  .project-orbit-ai .project-screen-copy:after{font-size:6px;padding:8px;margin-top:15px}
 }
+
+
+/* Full-bleed concept frames: the artwork, not a nested browser card, leads */
+.project-browser,.project-card:nth-child(1) .project-browser{inset:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;z-index:1}
+.project-art:before{display:none}
+.project-art-image{z-index:0;background-image:linear-gradient(90deg,rgba(5,7,11,.82),rgba(5,7,11,.16) 78%),url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important}
+.project-form-and-field .project-art-image{background-image:linear-gradient(90deg,rgba(18,13,10,.72),rgba(18,13,10,.08) 85%),url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important}
+.project-arc-estates .project-art-image{background-image:linear-gradient(0deg,rgba(7,13,13,.78),rgba(7,13,13,.04) 85%),url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important}
+.project-orbit-ai .project-art-image{background-image:linear-gradient(110deg,rgba(4,9,20,.8),rgba(4,9,20,.1) 85%),url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important}
+.project-solstice-house .project-art-image{background-image:linear-gradient(0deg,rgba(12,10,8,.54),rgba(12,10,8,.04) 75%),url('https://d2ol7oe51mr4n9.cloudfront.net/user_3HNBW3qczshhxSyg2GWFcmTbonU/990977de-c952-4e0c-9513-93bb2aa9d013.png')!important}
+.project-art-image{background-size:100% 100%,300% 200%!important}
+.project-northstar-corporate .project-art-image{background-position:center,0 0!important}
+.project-form-and-field .project-art-image{background-position:center,50% 0!important}
+.project-arc-estates .project-art-image{background-position:center,100% 0!important}
+.project-orbit-ai .project-art-image{background-position:center,0 100%!important}
+.project-solstice-house .project-art-image{background-position:center,50% 100%!important}
+.project-browser-bar{position:absolute;top:0;left:0;right:0;background:rgba(7,9,13,.32);border-bottom:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+.project-screen-copy{z-index:3}
