@@ -1,15 +1,15 @@
 "use client";
 import {useState} from "react";
-import {ArrowLeft,ArrowRight,Check,LoaderCircle} from "lucide-react";
+import {ArrowLeft,ArrowRight} from "lucide-react";
+import {buildGmailComposeUrl} from "@/lib/contact";
 
 const categories=["Business website","Landing page","E-commerce","Portfolio / editorial","Booking system","SaaS / AI","School / clinic","Real estate","Custom digital experience"];
 const budgets=["Under ₦250,000","₦250,000 – ₦500,000","₦500,000 – ₦1,000,000","₦1,000,000 – ₦3,000,000","₦3,000,000+","Not sure yet"];
 
 export function QuoteForm(){
   const[step,setStep]=useState(0);
-  const[status,setStatus]=useState<"idle"|"sending"|"success"|"error">("idle");
   const[msg,setMsg]=useState("");
-  const[form,setForm]=useState({name:"",email:"",phone:"",business:"",type:"",budget:"",timeline:"",description:"",extra:"",consent:false,company_website:""});
+  const[form,setForm]=useState({name:"",email:"",phone:"",business:"",type:"",budget:"",timeline:"",description:"",extra:"",consent:false});
   function update(k:keyof typeof form,v:string|boolean){setForm(old=>({...old,[k]:v}));}
   function next(){
     if(step===0){
@@ -17,24 +17,32 @@ export function QuoteForm(){
       const phone=form.phone.trim();
       if(!form.name.trim()){setMsg("Please enter your name.");return;}
       if(!email&&!phone){setMsg("Provide either an email address or a phone number. You can provide both.");return;}
-      if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
-      if(phone&&phone.replace(/\D/g,"").length<7){setMsg("Please enter a valid phone number, or leave it blank and provide your email.");return;}
+      if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
+      if(phone&&phone.replace(/\\D/g,"").length<7){setMsg("Please enter a valid phone number, or leave it blank and provide your email.");return;}
     }
     if(step===1&&(!form.type||form.description.trim().length<10)){setMsg("Choose a project type and add a short description.");return;}
     setMsg("");setStep(s=>Math.min(2,s+1));
   }
-  async function submit(e:React.FormEvent){
+  function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
-    if(!form.consent){setMsg("Please confirm the privacy notice before submitting.");return;}
-    setStatus("sending");setMsg("");
-    try{
-      const response=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,email:form.email.trim(),phone:form.phone.trim(),source:"quote"})});
-      const data=await response.json();
-      if(!response.ok)throw new Error(data.error||"The enquiry could not be delivered. Please try again.");
-      setStatus("success");
-    }catch(error){setStatus("error");setMsg(error instanceof Error?error.message:"Unable to submit right now.");}
+    if(!form.consent){setMsg("Please confirm the privacy notice before continuing.");return;}
+    const body=[
+      "New project enquiry — Lumina Forge",
+      "",
+      "Name: "+form.name.trim(),
+      "Email: "+(form.email.trim()||"Not provided"),
+      "Phone / WhatsApp: "+(form.phone.trim()||"Not provided"),
+      "Business: "+(form.business.trim()||"Not provided"),
+      "Project type: "+form.type,
+      "Budget: "+(form.budget||"Not provided"),
+      "Timeline: "+(form.timeline||"Not provided"),
+      "",
+      "Project description:",
+      form.description.trim(),
+      form.extra.trim()?"\\nAdditional information:\\n"+form.extra.trim():"",
+    ].filter(Boolean).join("\\n");
+    window.location.assign(buildGmailComposeUrl("New project enquiry — "+form.name.trim(),body));
   }
-  if(status==="success")return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">ENQUIRY SUBMITTED</div><h2>Thank you.<br/><span className="gradient-text">We&apos;re on it.</span></h2><p>Your project enquiry has been emailed to the Lumina Forge studio. We&apos;ll follow up using the contact detail you provided.</p></div>;
   return <form className="quote-form" onSubmit={submit}>
     <div className="form-topline"><span>PROJECT BRIEF</span><span>0{step+1} / 03</span></div>
     <div className="form-progress"><i style={{width:((step+1)/3*100)+"%"}}/></div>
@@ -63,12 +71,12 @@ export function QuoteForm(){
         <label className="full-field">Anything else? <span className="optional">OPTIONAL</span><textarea rows={3} value={form.extra} onChange={e=>update("extra",e.target.value)} placeholder="Existing website, references, integrations or other context"/></label>
       </div>
       <label className="consent-check"><input type="checkbox" checked={form.consent} onChange={e=>update("consent",e.target.checked)}/> I agree that Lumina Forge may use these details to respond to this project enquiry. See the <a href="/privacy">privacy notice</a>.</label>
+      <p className="form-hint">Continue to Gmail to review your project brief and send it to Lumina Forge.</p>
     </div>}
-    <input className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company_website} onChange={e=>update("company_website",e.target.value)} name="company_website"/>
     {msg&&<p className="form-message" role="alert">{msg}</p>}
     <div className="form-controls">
       {step>0&&<button className="button button-ghost" type="button" onClick={()=>{setStep(step-1);setMsg("");}}><ArrowLeft size={16}/> Back</button>}
-      {step<2?<button className="button button-primary" type="button" onClick={next}>Continue <ArrowRight size={16}/></button>:<button className="button button-primary" type="submit" disabled={status==="sending"}>{status==="sending"?<LoaderCircle className="spin" size={16}/>:"Submit project enquiry"} <ArrowRight size={16}/></button>}
+      {step<2?<button className="button button-primary" type="button" onClick={next}>Continue <ArrowRight size={16}/></button>:<button className="button button-primary" type="submit">Continue to Gmail <ArrowRight size={16}/></button>}
     </div>
   </form>;
 }
