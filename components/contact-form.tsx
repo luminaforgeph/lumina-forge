@@ -14,7 +14,7 @@ export function ContactForm(){
     const phone=String(values.get("phone")||"").trim();
     const message=String(values.get("message")||"").trim();
     if(!email&&!phone){setError("Please provide either an email address or a phone number so we can reach you.");return;}
-    if(phone&&phone.replace(/\\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
+    if(phone&&phone.replace(/\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
     const body=[
       "New website enquiry — Lumina Forge",
       "",
@@ -24,7 +24,7 @@ export function ContactForm(){
       "",
       "Message:",
       message,
-    ].join("\\n");
+    ].join("\n");
     window.location.assign(buildGmailComposeUrl("New Lumina Forge enquiry — "+name,body));
   }
   return <form className="quote-form contact-form" onSubmit={submit}>
