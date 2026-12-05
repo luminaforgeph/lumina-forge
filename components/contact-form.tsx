@@ -1,31 +1,32 @@
 "use client";
 import {useState} from "react";
-import {ArrowUpRight,Check,LoaderCircle} from "lucide-react";
+import {ArrowUpRight} from "lucide-react";
+import {buildGmailComposeUrl} from "@/lib/contact";
 
 export function ContactForm(){
-  const[busy,setBusy]=useState(false);
-  const[done,setDone]=useState(false);
   const[error,setError]=useState("");
-  async function submit(e:React.FormEvent<HTMLFormElement>){
+  function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     setError("");
-    const form=e.currentTarget;
-    const values=new FormData(form);
+    const values=new FormData(e.currentTarget);
+    const name=String(values.get("name")||"").trim();
     const email=String(values.get("email")||"").trim();
     const phone=String(values.get("phone")||"").trim();
+    const message=String(values.get("message")||"").trim();
     if(!email&&!phone){setError("Please provide either an email address or a phone number so we can reach you.");return;}
-    if(phone&&phone.replace(/\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
-    setBusy(true);
-    const payload={name:String(values.get("name")||"").trim(),email,phone,business:"",type:"General enquiry",budget:"",timeline:"",description:String(values.get("message")||"").trim(),extra:"",source:"contact",consent:values.get("consent")==="on",company_website:String(values.get("company_website")||"")};
-    try{
-      const res=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-      const data=await res.json();
-      if(!res.ok)throw new Error(data.error||"Unable to send this message.");
-      setDone(true);
-    }catch(err){setError(err instanceof Error?err.message:"Unable to send this message.");}
-    finally{setBusy(false);}
+    if(phone&&phone.replace(/\\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
+    const body=[
+      "New website enquiry — Lumina Forge",
+      "",
+      "Name: "+name,
+      "Email: "+(email||"Not provided"),
+      "Phone / WhatsApp: "+(phone||"Not provided"),
+      "",
+      "Message:",
+      message,
+    ].join("\\n");
+    window.location.assign(buildGmailComposeUrl("New Lumina Forge enquiry — "+name,body));
   }
-  if(done)return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">MESSAGE SUBMITTED</div><h2>Thank you.</h2><p>Your message has been emailed to the Lumina Forge studio. We&apos;ll be in touch using the contact detail you provided.</p></div>;
   return <form className="quote-form contact-form" onSubmit={submit}>
     <div className="eyebrow">SEND A MESSAGE</div><h2>Tell us what&apos;s on your mind.</h2>
     <div className="form-grid">
@@ -36,8 +37,8 @@ export function ContactForm(){
     </div>
     <p className="form-hint">Provide an email address or phone number. You can provide both if you prefer.</p>
     <label className="consent-check"><input type="checkbox" name="consent" required/> I agree that Lumina Forge may use these details to respond to my message. See the <a href="/privacy">privacy notice</a>.</label>
-    <input className="honeypot" name="company_website" tabIndex={-1} autoComplete="off"/>
     {error&&<p className="form-message" role="alert">{error}</p>}
-    <div className="form-controls"><button className="button button-primary" type="submit" disabled={busy}>{busy?<LoaderCircle className="spin"/>:"Send message"} <ArrowUpRight size={16}/></button></div>
+    <div className="form-controls"><button className="button button-primary" type="submit">Continue to Gmail <ArrowUpRight size={16}/></button></div>
+    <p className="form-hint">Gmail will open with your message addressed to Lumina Forge. Review it and press Send to deliver your enquiry.</p>
   </form>;
 }
