@@ -17,8 +17,8 @@ export function QuoteForm(){
       const phone=form.phone.trim();
       if(!form.name.trim()){setMsg("Please enter your name.");return;}
       if(!email&&!phone){setMsg("Provide either an email address or a phone number. You can provide both.");return;}
-      if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
-      if(phone&&phone.replace(/\\D/g,"").length<7){setMsg("Please enter a valid phone number, or leave it blank and provide your email.");return;}
+      if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
+      if(phone&&phone.replace(/\D/g,"").length<7){setMsg("Please enter a valid phone number, or leave it blank and provide your email.");return;}
     }
     if(step===1&&(!form.type||form.description.trim().length<10)){setMsg("Choose a project type and add a short description.");return;}
     setMsg("");setStep(s=>Math.min(2,s+1));
@@ -39,8 +39,8 @@ export function QuoteForm(){
       "",
       "Project description:",
       form.description.trim(),
-      form.extra.trim()?"\\nAdditional information:\\n"+form.extra.trim():"",
-    ].filter(Boolean).join("\\n");
+      form.extra.trim()?"\nAdditional information:\n"+form.extra.trim():"",
+    ].filter(Boolean).join("\n");
     window.location.assign(buildGmailComposeUrl("New project enquiry — "+form.name.trim(),body));
   }
   return <form className="quote-form" onSubmit={submit}>
