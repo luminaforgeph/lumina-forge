@@ -25,7 +25,7 @@ export function ContactForm(){
     }catch(err){setError(err instanceof Error?err.message:"Unable to send this message.");}
     finally{setBusy(false);}
   }
-  if(done)return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">MESSAGE DELIVERED</div><h2>Thank you.</h2><p>Your message has been sent to the studio by email and WhatsApp. We&apos;ll be in touch using the contact detail you provided.</p></div>;
+  if(done)return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">MESSAGE SUBMITTED</div><h2>Thank you.</h2><p>Both studio notification services accepted your message for delivery. We&apos;ll be in touch using the contact detail you provided.</p></div>;
   return <form className="quote-form contact-form" onSubmit={submit}>
     <div className="eyebrow">SEND A MESSAGE</div><h2>Tell us what&apos;s on your mind.</h2>
     <div className="form-grid">
