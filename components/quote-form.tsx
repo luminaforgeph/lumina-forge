@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {ArrowLeft,ArrowRight} from "lucide-react";
-import {buildGmailComposeUrl} from "@/lib/contact";
+import {buildWhatsAppUrl} from "@/lib/contact";
 
 const categories=["Business website","Landing page","E-commerce","Portfolio / editorial","Booking system","SaaS / AI","School / clinic","Real estate","Custom digital experience"];
 const budgets=["Under ₦250,000","₦250,000 – ₦500,000","₦500,000 – ₦1,000,000","₦1,000,000 – ₦3,000,000","₦3,000,000+","Not sure yet"];
@@ -26,22 +26,28 @@ export function QuoteForm(){
   function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     if(!form.consent){setMsg("Please confirm the privacy notice before continuing.");return;}
-    const body=[
-      "New project enquiry — Lumina Forge",
+    const whatsappMessage=[
+      "*NEW PROJECT ENQUIRY*",
+      "*Lumina Forge — Project Brief*",
       "",
+      "*CLIENT DETAILS*",
       "Name: "+form.name.trim(),
       "Email: "+(form.email.trim()||"Not provided"),
       "Phone / WhatsApp: "+(form.phone.trim()||"Not provided"),
-      "Business: "+(form.business.trim()||"Not provided"),
-      "Project type: "+form.type,
-      "Budget: "+(form.budget||"Not provided"),
-      "Timeline: "+(form.timeline||"Not provided"),
+      "Business name: "+(form.business.trim()||"Not provided"),
       "",
-      "Project description:",
+      "*PROJECT DETAILS*",
+      "Project type: "+form.type,
+      "Budget range: "+(form.budget||"Not provided"),
+      "Ideal timeline: "+(form.timeline||"Not provided"),
+      "",
+      "*PROJECT DESCRIPTION*",
       form.description.trim(),
-      form.extra.trim()?"\nAdditional information:\n"+form.extra.trim():"",
+      form.extra.trim()?"\n*ADDITIONAL INFORMATION*\n"+form.extra.trim():"",
+      "",
+      "_Sent from the Lumina Forge website project enquiry form._",
     ].filter(Boolean).join("\n");
-    window.location.assign(buildGmailComposeUrl("New project enquiry — "+form.name.trim(),body));
+    window.location.assign(buildWhatsAppUrl(whatsappMessage));
   }
   return <form className="quote-form" onSubmit={submit}>
     <div className="form-topline"><span>PROJECT BRIEF</span><span>0{step+1} / 03</span></div>
@@ -71,12 +77,12 @@ export function QuoteForm(){
         <label className="full-field">Anything else? <span className="optional">OPTIONAL</span><textarea rows={3} value={form.extra} onChange={e=>update("extra",e.target.value)} placeholder="Existing website, references, integrations or other context"/></label>
       </div>
       <label className="consent-check"><input type="checkbox" checked={form.consent} onChange={e=>update("consent",e.target.checked)}/> I agree that Lumina Forge may use these details to respond to this project enquiry. See the <a href="/privacy">privacy notice</a>.</label>
-      <p className="form-hint">Continue to Gmail to review your project brief and send it to Lumina Forge.</p>
+      <p className="form-hint">Continue to WhatsApp to review your complete project brief and send it to Lumina Forge.</p>
     </div>}
     {msg&&<p className="form-message" role="alert">{msg}</p>}
     <div className="form-controls">
       {step>0&&<button className="button button-ghost" type="button" onClick={()=>{setStep(step-1);setMsg("");}}><ArrowLeft size={16}/> Back</button>}
-      {step<2?<button className="button button-primary" type="button" onClick={next}>Continue <ArrowRight size={16}/></button>:<button className="button button-primary" type="submit">Continue to Gmail <ArrowRight size={16}/></button>}
+      {step<2?<button className="button button-primary" type="button" onClick={next}>Continue <ArrowRight size={16}/></button>:<button className="button button-primary" type="submit">Continue to WhatsApp <ArrowRight size={16}/></button>}
     </div>
   </form>;
 }
