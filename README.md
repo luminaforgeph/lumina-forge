@@ -11,22 +11,21 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Enquiry forms and Gmail handoff
+## Enquiry forms and WhatsApp handoff
 
-The project quote and general contact forms collect the visitor's details and prepare a Gmail compose draft addressed to `luminaforge.ph@gmail.com`. The draft includes the form answers (name, contact details, enquiry/project details, budget and timeline where relevant).
+The general contact and project enquiry forms prepare a complete, clearly formatted WhatsApp message addressed to the Lumina Forge WhatsApp number configured in `lib/contact.ts`.
 
-When the visitor submits the form, the browser opens Gmail with the recipient, subject and message already filled in. The visitor reviews the draft and presses **Send** in Gmail. The website does not send the email in the background, and it does not claim an enquiry has been delivered until the visitor sends it. The visitor must be signed in to Gmail; if Gmail is unavailable, they can copy the details into their preferred email app and send them to the business address.
+When a visitor submits a form, WhatsApp opens with the recipient chat and all submitted form details prefilled. The visitor reviews the message and taps **Send** in WhatsApp. The website does not send messages silently or claim that a message has been delivered before the visitor sends it. This uses the standard WhatsApp click-to-chat link and does not require WhatsApp Business Cloud API credentials.
 
-Email and phone/WhatsApp are independently optional, but visitors must provide at least one contact method. Consent is required before continuing.
+The contact form includes the visitor's name, email, phone and message. The project form includes client details, business name, project type, budget, timeline, full project description and additional information. Email and phone are independently optional, but at least one contact method is required.
 
 ## Environment
 
-No Resend API key, sender address, or server-side email service is required for the enquiry forms. The Gmail recipient is configured in `lib/contact.ts`.
+The WhatsApp destination number is configured in `lib/contact.ts` in international format without the leading plus sign. No Resend credentials or server-side email service are required for these forms.
 
 ## Deployment and launch test
 
 - Pushes to the connected GitHub branch trigger the configured Vercel deployment.
-- Test the general contact form and project quote form on desktop and mobile.
-- Confirm each opens Gmail with `luminaforge.ph@gmail.com` in the recipient field.
-- Check that every submitted field appears in the draft, then press Send in Gmail to complete the test.
-- Confirm the message arrives in the business inbox.
+- Test both enquiry forms on desktop and mobile.
+- Confirm WhatsApp opens the Lumina Forge chat and that every submitted field appears in the prefilled message.
+- Tap Send in WhatsApp to complete the test and confirm the message arrives on the business WhatsApp account.
