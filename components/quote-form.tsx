@@ -17,7 +17,7 @@ export function QuoteForm(){
       const phone=form.phone.trim();
       if(!form.name.trim()){setMsg("Please enter your name.");return;}
       if(!email&&!phone){setMsg("Provide either an email address or a phone number. You can provide both.");return;}
-      if(email&&!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
+      if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setMsg("Please enter a valid email address, or leave it blank.");return;}
       if(phone&&phone.replace(/\D/g,"").length<7){setMsg("Please enter a valid phone number, or leave it blank and provide your email.");return;}
     }
     if(step===1&&(!form.type||form.description.trim().length<10)){setMsg("Choose a project type and add a short description.");return;}
