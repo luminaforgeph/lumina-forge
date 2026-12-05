@@ -34,7 +34,7 @@ export function QuoteForm(){
       setStatus("success");
     }catch(error){setStatus("error");setMsg(error instanceof Error?error.message:"Unable to submit right now.");}
   }
-  if(status==="success")return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">ENQUIRY DELIVERED</div><h2>Thank you.<br/><span className="gradient-text">We&apos;re on it.</span></h2><p>Your project enquiry has been delivered to the studio by email and WhatsApp. We&apos;ll follow up using the contact detail you provided.</p></div>;
+  if(status==="success")return <div className="form-success"><span className="success-mark"><Check/></span><div className="eyebrow">ENQUIRY SUBMITTED</div><h2>Thank you.<br/><span className="gradient-text">We&apos;re on it.</span></h2><p>Both studio notification services accepted your project enquiry for delivery. We&apos;ll follow up using the contact detail you provided.</p></div>;
   return <form className="quote-form" onSubmit={submit}>
     <div className="form-topline"><span>PROJECT BRIEF</span><span>0{step+1} / 03</span></div>
     <div className="form-progress"><i style={{width:((step+1)/3*100)+"%"}}/></div>
