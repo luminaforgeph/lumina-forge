@@ -14,7 +14,7 @@ export function ContactForm(){
     const email=String(values.get("email")||"").trim();
     const phone=String(values.get("phone")||"").trim();
     if(!email&&!phone){setError("Please provide either an email address or a phone number so we can reach you.");return;}
-    if(phone&&phone.replace(/\\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
+    if(phone&&phone.replace(/\D/g,"").length<7){setError("Please enter a valid phone number, or leave it blank and provide your email.");return;}
     setBusy(true);
     const payload={name:String(values.get("name")||"").trim(),email,phone,business:"",type:"General enquiry",budget:"",timeline:"",description:String(values.get("message")||"").trim(),extra:"",source:"contact",consent:values.get("consent")==="on",company_website:String(values.get("company_website")||"")};
     try{
