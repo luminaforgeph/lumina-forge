@@ -28,7 +28,7 @@ async function sendEmail(d:z.infer<typeof schema>){
   const apiKey=process.env.RESEND_API_KEY;
   const from=process.env.RESEND_FROM_EMAIL;
   if(!apiKey||!from)return {ok:false,detail:"Email notification is not configured."} satisfies Delivery;
-  const contact=[d.email&&"Email: "+d.email,d.phone&&"Phone: "+d.phone].filter(Boolean).join("\\n");
+  const contact=[d.email&&"Email: "+d.email,d.phone&&"Phone: "+d.phone].filter(Boolean).join("\n");
   const text=[
     "New Lumina Forge website enquiry",
     "",
@@ -41,8 +41,8 @@ async function sendEmail(d:z.infer<typeof schema>){
     "",
     "Message:",
     d.description,
-    d.extra?"\\nAdditional context:\\n"+d.extra:""
-  ].filter(Boolean).join("\\n");
+    d.extra?"\nAdditional context:\n"+d.extra:""
+  ].filter(Boolean).join("\n");
   try{
     const response=await fetch("https://api.resend.com/emails",{
       method:"POST",
@@ -61,7 +61,7 @@ async function sendWhatsApp(d:z.infer<typeof schema>){
   const template=process.env.WHATSAPP_TEMPLATE_NAME;
   const language=process.env.WHATSAPP_TEMPLATE_LANGUAGE||"en";
   if(!token||!senderId||!version||!template)return {ok:false,detail:"WhatsApp Business Cloud API or approved notification template is not configured."} satisfies Delivery;
-  const recipient=(process.env.WHATSAPP_NOTIFICATION_TO||WHATSAPP_NUMBER).replace(/\\D/g,"");
+  const recipient=(process.env.WHATSAPP_NOTIFICATION_TO||WHATSAPP_NUMBER).replace(/\D/g,"");
   const contact=[d.email&&"Email: "+d.email,d.phone&&"Phone: "+d.phone].filter(Boolean).join(" / ")||"No contact supplied";
   const parameters=[d.name,contact,d.type,d.description.slice(0,900)].map(text=>({type:"text",text}));
   try{
